@@ -1,4 +1,4 @@
-import { ArkErrors, TraversalError, type Type } from 'arktype';
+import { ArkErrors, lineOf, TraversalError, type Type } from 'arktype';
 
 /** A search schema, as a route declares it. */
 export type SearchSchema = Type<Record<string, unknown>>;
@@ -58,7 +58,8 @@ export function withDefaultFallback(
 		if (fallbackResult instanceof ArkErrors) {
 			throw new InvalidSearchParamsError(fallbackResult);
 		}
-		console.warn('Replaced invalid search parameters with their defaults: ' + result.map(error => error.message).join('; '));
+		const replacedValues = result.issues.map(error => `${lineOf(error)} (was ${JSON.stringify(error.data)})`);
+		console.warn('Replaced invalid search parameters with their defaults: ' + replacedValues.join('; '));
 		return fallbackResult;
 	};
 }
