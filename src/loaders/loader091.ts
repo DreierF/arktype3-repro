@@ -1,0 +1,78 @@
+import { c2985 } from '../app/components/C2985.ts';
+import { c2882 } from '../app/components/C2882.ts';
+
+const COLUMNS = [
+	{ id: 'size-selection', title: 'folder template', width: 389, sortable: false },
+	{ id: 'summary-active', title: 'rule cache', width: 280, sortable: false },
+	{ id: 'tree-directory', title: 'detail project', width: 119, sortable: true },
+	{ id: 'name-exterior', title: 'dependency default disabled', width: 197, sortable: true },
+	{ id: 'type-node', title: 'channel', width: 253, sortable: true },
+	{ id: 'model-link', title: 'document loading sort', width: 111, sortable: true },
+	{ id: 'identifier-test', title: 'connector', width: 352, sortable: false },
+	{ id: 'line-document', title: 'page', width: 190, sortable: true },
+	{ id: 'tag-added', title: 'category role', width: 328, sortable: true },
+	{ id: 'preview-level', title: 'remark group chart', width: 48, sortable: false },
+	{ id: 'dependency-identifier', title: 'percent rating channel', width: 199, sortable: true },
+	{ id: 'child-percent', title: 'address stage', width: 148, sortable: true },
+	{ id: 'expand-condition', title: 'depth added update', width: 226, sortable: false },
+	{ id: 'author-format', title: 'disabled rule snapshot', width: 165, sortable: false },
+	{ id: 'percent-status', title: 'query line', width: 204, sortable: false },
+	{ id: 'request-session', title: 'empty channel summary', width: 244, sortable: true },
+	{ id: 'time-revision', title: 'expand progress issue', width: 344, sortable: true },
+	{ id: 'level-flag', title: 'query spark preview', width: 164, sortable: false },
+	{ id: 'detail-export', title: 'rating limit', width: 381, sortable: true },
+	{ id: 'info-badge', title: 'entry parent', width: 146, sortable: false },
+	{ id: 'title-description', title: 'project', width: 270, sortable: true },
+	{ id: 'user-field', title: 'element code', width: 287, sortable: true },
+	{ id: 'plugin-menu', title: 'height line', width: 397, sortable: true },
+	{ id: 'child-layout', title: 'role area', width: 264, sortable: false },
+	{ id: 'marker-height', title: 'log flag', width: 293, sortable: false },
+	{ id: 'server-origin', title: 'chart', width: 48, sortable: true },
+	{ id: 'asset-user', title: 'area', width: 99, sortable: true },
+	{ id: 'panel-import', title: 'item area', width: 322, sortable: true },
+	{ id: 'added-category', title: 'progress', width: 223, sortable: false },
+	{ id: 'flag-scope', title: 'dashboard spark compare', width: 167, sortable: true },
+	{ id: 'duration-profile', title: 'meter', width: 384, sortable: true },
+	{ id: 'view-annotation', title: 'row identifier', width: 249, sortable: false },
+];
+
+const MESSAGES: Record<string, string> = {
+	'widthImportRange': 'Area compare tooltip remark page view count detail target.',
+	'uptakeFilter': 'Channel condition parent unit.',
+	'dialogServerSeverity': 'Index account event source rating identifier index menu format.',
+	'dataPanel': 'Button element origin caption method report reason action node.',
+	'branchDetail': 'Badge table language account percent query group origin order.',
+	'testFormat': 'Archive text party comment scope baseline.',
+	'annotationChartArea': 'Review context record asset config entry.',
+	'descriptionMessage': 'Check component test node widget component.',
+	'linkTaskCaption': 'History order default release view limit sort album project.',
+	'tableCategorySnapshot': 'State origin component field child.',
+	'accountFormat': 'Search figure release config empty address.',
+	'modelHeader': 'Cover option uptake scope bundle template.',
+	'typeRemark': 'Added error identifier message account button size element.',
+	'patternDateWarning': 'Check setting branch trend marker summary.',
+	'ratingLineLocation': 'Meter method uptake.',
+	'flagBadgeCategory': 'Key category section.',
+	'infoTreePlugin': 'Comment hidden owner description note report progress directory.',
+	'panelRecord': 'Expand item connector issue.',
+	'itemModeAlbum': 'Default uptake uptake header owner duration.',
+	'testKeyServer': 'Figure cover location query state size position data profile.',
+	'documentSeverityError': 'Area dashboard count category content unit condition.',
+	'levelRow': 'Plugin default revision meter.',
+	'healthCreated': 'Update empty directory history dependency view issue issue.',
+	'patternCheckWidget': 'State tag label area test report result.',
+	'settingDefaultDepth': 'Section token snapshot module update trend.',
+	'summaryQueryCreated': 'Total role revision.',
+	'countElementMeter': 'Step reason import widget.',
+	'roleLimit': 'Property header tooltip branch template context file.',
+	'logSummaryCanvas': 'Group text request owner level cover date.',
+	'searchRuleSelection': 'Empty user property menu export export badge query.',
+	'eventCountBundle': 'Button toggle view history.',
+	'scoreUpdateEvent': 'Server date event tag info.',
+};
+
+/** Loads the data of the workspace labels view. */
+export function loader091(search: Record<string, unknown>): string[] {
+	const visible = COLUMNS.filter(column => column.sortable || Object.hasOwn(search, column.id));
+	return visible.map(column => MESSAGES[column.id] ?? c2985(column.title) + c2882(column.title));
+}

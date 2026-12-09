@@ -1,0 +1,76 @@
+import { c1882 } from '../app/components/C1882.ts';
+import { c0832 } from '../app/components/C0832.ts';
+
+const COLUMNS = [
+	{ id: 'canvas-icon', title: 'query info meter', width: 232, sortable: false },
+	{ id: 'session-entry', title: 'name', width: 391, sortable: false },
+	{ id: 'row-directory', title: 'search', width: 241, sortable: true },
+	{ id: 'error-address', title: 'model', width: 363, sortable: false },
+	{ id: 'version-exterior', title: 'export', width: 132, sortable: true },
+	{ id: 'summary-layout', title: 'plugin import toggle', width: 45, sortable: false },
+	{ id: 'loading-cover', title: 'identifier', width: 56, sortable: true },
+	{ id: 'section-diff', title: 'snapshot list style', width: 128, sortable: false },
+	{ id: 'severity-method', title: 'check card directory', width: 182, sortable: true },
+	{ id: 'clock-period', title: 'module option', width: 400, sortable: false },
+	{ id: 'progress-card', title: 'editor annotation header', width: 278, sortable: true },
+	{ id: 'label-level', title: 'branch count', width: 291, sortable: false },
+	{ id: 'review-account', title: 'unit', width: 374, sortable: false },
+	{ id: 'version-button', title: 'link', width: 226, sortable: true },
+	{ id: 'tooltip-list', title: 'line history level', width: 196, sortable: false },
+	{ id: 'text-field', title: 'cache channel', width: 275, sortable: true },
+	{ id: 'session-identifier', title: 'uptake tree tag', width: 199, sortable: false },
+	{ id: 'stage-test', title: 'index info table', width: 210, sortable: true },
+	{ id: 'test-dependency', title: 'address role parent', width: 243, sortable: false },
+	{ id: 'added-clock', title: 'baseline mode alert', width: 170, sortable: false },
+	{ id: 'label-path', title: 'empty status', width: 189, sortable: false },
+	{ id: 'tag-snapshot', title: 'diff note type', width: 264, sortable: false },
+	{ id: 'description-scope', title: 'branch column', width: 279, sortable: false },
+	{ id: 'time-sort', title: 'unit event', width: 354, sortable: false },
+	{ id: 'type-sort', title: 'info folder', width: 192, sortable: false },
+	{ id: 'anchor-marker', title: 'created server', width: 238, sortable: true },
+	{ id: 'setting-query', title: 'preview test summary', width: 193, sortable: false },
+	{ id: 'option-cover', title: 'key column thread', width: 44, sortable: true },
+	{ id: 'summary-reason', title: 'depth query component', width: 242, sortable: true },
+	{ id: 'link-target', title: 'snapshot', width: 240, sortable: true },
+	{ id: 'branch-update', title: 'exterior', width: 169, sortable: false },
+];
+
+const MESSAGES: Record<string, string> = {
+	'buttonDashboardQuery': 'Entry author field.',
+	'diffTitle': 'Header view scope hidden profile entry directory.',
+	'collapseExpandDefault': 'Content view annotation trend tag name index.',
+	'textRemarkTemplate': 'Default revision session item remark.',
+	'rowPositionDiff': 'Content plugin value exterior action layout text.',
+	'emptyServerDescription': 'Message album task.',
+	'treeText': 'Collapse cover tag key path style asset step folder.',
+	'ruleButton': 'Tag step note change.',
+	'componentNote': 'Language import check target data.',
+	'positionSummary': 'Trend score canvas column folder.',
+	'titleCommentModule': 'Index uptake anchor sort status description entry import token.',
+	'cacheTitle': 'Status mode session.',
+	'activeCompareResult': 'Title rating warning type limit.',
+	'badgeData': 'Pattern chart channel badge thread report editor type added.',
+	'trendThread': 'Panel folder source note.',
+	'serverMarker': 'Line element area content badge content.',
+	'sortFilter': 'Tag profile task.',
+	'assetNoteField': 'User reason item address.',
+	'labelViewRange': 'Address state history loading.',
+	'albumAction': 'Baseline node connector.',
+	'fileCount': 'Anchor stage cache note.',
+	'sessionTitleUnit': 'Layout field role menu selection module item remark created.',
+	'roleConnector': 'Export party stage content note marker code address.',
+	'itemAuthorHeight': 'Record field header badge limit limit.',
+	'exportTotalOrigin': 'View height module mode document menu.',
+	'figureSeverity': 'Level account warning line property message total address.',
+	'tagArchiveEvent': 'Cover source task input user button.',
+	'rangeOrder': 'Title comment report.',
+	'menuInfo': 'Comment server row record.',
+	'inputTooltipDate': 'Dependency node description.',
+	'scoreDashboardDialog': 'Request origin tooltip path parent sort default result.',
+};
+
+/** Loads the data of the planning task-view view. */
+export function loader103(search: Record<string, unknown>): string[] {
+	const visible = COLUMNS.filter(column => column.sortable || Object.hasOwn(search, column.id));
+	return visible.map(column => MESSAGES[column.id] ?? c1882(column.title) + c0832(column.title));
+}

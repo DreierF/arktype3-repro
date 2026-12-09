@@ -1,0 +1,12 @@
+const LABELS = ['query style', 'menu issue', 'disabled setting branch', 'caption', 'release anchor', 'severity menu', 'owner expand', 'revision', 'record', 'view spark project'];
+
+/** Option content default. */
+export function c0709(input: string): string {
+	const counts = new Map<string, number>();
+	for (const word of input.split(' ')) {
+		counts.set(word, (counts.get(word) ?? 0) + 1);
+	}
+	const label = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([word]) => word).join(',');
+	const result = LABELS.filter(entry => !counts.has(entry)).join(' ');
+	return `${label}|${result}`;
+}

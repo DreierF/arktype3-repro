@@ -1,0 +1,76 @@
+import { c2611 } from '../app/components/C2611.ts';
+import { c2244 } from '../app/components/C2244.ts';
+
+const COLUMNS = [
+	{ id: 'entry-spark', title: 'card version line', width: 311, sortable: false },
+	{ id: 'search-document', title: 'width setting diff', width: 310, sortable: false },
+	{ id: 'alert-label', title: 'canvas', width: 91, sortable: true },
+	{ id: 'message-message', title: 'panel area compare', width: 244, sortable: false },
+	{ id: 'mode-task', title: 'flag', width: 252, sortable: true },
+	{ id: 'meter-cover', title: 'file', width: 382, sortable: false },
+	{ id: 'revision-channel', title: 'pattern', width: 223, sortable: true },
+	{ id: 'step-option', title: 'build annotation report', width: 310, sortable: true },
+	{ id: 'empty-description', title: 'connector build empty', width: 174, sortable: true },
+	{ id: 'layout-module', title: 'figure token', width: 331, sortable: false },
+	{ id: 'revision-duration', title: 'plugin folder button', width: 276, sortable: false },
+	{ id: 'connector-editor', title: 'figure', width: 177, sortable: false },
+	{ id: 'clock-element', title: 'element count', width: 62, sortable: false },
+	{ id: 'collapse-review', title: 'uptake input', width: 238, sortable: false },
+	{ id: 'dialog-file', title: 'section directory', width: 123, sortable: false },
+	{ id: 'trend-server', title: 'rating state alert', width: 354, sortable: true },
+	{ id: 'health-button', title: 'selection pattern role', width: 131, sortable: true },
+	{ id: 'reason-alert', title: 'flag dashboard', width: 148, sortable: true },
+	{ id: 'group-query', title: 'target format default', width: 51, sortable: false },
+	{ id: 'caption-bundle', title: 'health limit', width: 342, sortable: true },
+	{ id: 'location-disabled', title: 'compare cover log', width: 274, sortable: true },
+	{ id: 'description-user', title: 'toggle severity language', width: 361, sortable: false },
+	{ id: 'health-unit', title: 'query report', width: 261, sortable: false },
+	{ id: 'level-property', title: 'cache reason rule', width: 370, sortable: true },
+	{ id: 'tree-pattern', title: 'default', width: 245, sortable: false },
+	{ id: 'marker-review', title: 'status range', width: 190, sortable: true },
+	{ id: 'panel-node', title: 'progress', width: 266, sortable: false },
+	{ id: 'exterior-model', title: 'value key', width: 310, sortable: false },
+	{ id: 'release-count', title: 'group', width: 125, sortable: true },
+	{ id: 'info-progress', title: 'change update', width: 145, sortable: true },
+	{ id: 'server-owner', title: 'percent', width: 223, sortable: true },
+];
+
+const MESSAGES: Record<string, string> = {
+	'filterHeader': 'Report result setting origin cache import.',
+	'contentRecordProject': 'Party marker history comment style.',
+	'issueSelectionLine': 'Project selection added.',
+	'annotationQuery': 'Condition default option date dependency empty.',
+	'emptyNameComponent': 'Document clock description message loading view flag style toggle.',
+	'reportLimit': 'Record action step build style update stage field.',
+	'fieldChangeLog': 'Caption meter unit setting header scope.',
+	'messageAccount': 'Limit depth module account item info toggle baseline log.',
+	'warningUnit': 'Version path baseline origin user.',
+	'buildNote': 'Text config build export language property.',
+	'settingHeaderImport': 'Model module key diff condition anchor.',
+	'parentNoteAddress': 'Compare revision code message total result.',
+	'selectionOwnerRemark': 'Location tag note icon tag index date.',
+	'requestDuration': 'Card health branch format width.',
+	'collapseLinkRange': 'Setting meter request import asset diff.',
+	'archiveDirectoryModel': 'Method document version progress account rating element tag.',
+	'serverLanguage': 'Active status comment diff revision dashboard update diff.',
+	'revisionCompareMessage': 'Element name depth child cache stage toggle date.',
+	'dataSummaryMode': 'Owner toggle message key review dashboard profile anchor.',
+	'statusNote': 'Range selection profile revision rule severity.',
+	'percentEmpty': 'Summary collapse bundle.',
+	'timeModel': 'Code warning log.',
+	'addedWidgetEmpty': 'Spark rating index category selection hidden release component.',
+	'pagePartyScore': 'Compare menu tag caption range.',
+	'conditionMenuVersion': 'Active plugin description method section style path thread severity.',
+	'severityGroupSearch': 'Expand node spark data tooltip note panel branch.',
+	'stageImportTotal': 'Stage range thread property order setting style.',
+	'styleLayout': 'Element result clock element entry.',
+	'exportCount': 'Owner total tree plugin progress card setting.',
+	'progressStateWarning': 'Export account import directory depth disabled account group.',
+	'markerSearch': 'Context task depth report format bundle.',
+};
+
+/** Loads the data of the workspace roles view. */
+export function loader089(search: Record<string, unknown>): string[] {
+	const visible = COLUMNS.filter(column => column.sortable || Object.hasOwn(search, column.id));
+	return visible.map(column => MESSAGES[column.id] ?? c2611(column.title) + c2244(column.title));
+}
