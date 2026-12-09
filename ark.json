@@ -1,7 +1,7 @@
 {
 	"$schema": "./node_modules/@ark/aot/ark.schema.json",
 	"precompile": {
-		"optimize": "size",
+		"preset": "smallest",
 		"prune": false,
 		"members": {
 			"assert": true,
