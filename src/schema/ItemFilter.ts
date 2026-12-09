@@ -1,5 +1,5 @@
 import { type } from 'arktype';
-import { Visibility } from '../enums/Visibility.ts';
+import { VISIBILITY_NAMES } from './EnumNames.ts';
 import { enumType } from './Enum.ts';
 
 /** The parameters of an item filter. A filter restricts nothing by default. */
@@ -17,7 +17,7 @@ export const ITEM_FILTER_PARAMETERS_SCHEMA = type({
 	invert: 'boolean = false',
 	'exclude-regex': 'boolean = false',
 	'added-to-list': 'boolean = false',
-	visibility: enumType(Visibility, Visibility.ALL)
+	visibility: enumType(VISIBILITY_NAMES, 'ALL')
 });
 
 /** The item filter plus the open tab of the filter form, which every view that renders the filter carries. */

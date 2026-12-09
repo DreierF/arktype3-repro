@@ -20,7 +20,8 @@ export type ViewOptions<TSearchSchema> = {
 export type ViewRoute = {
 	path: string;
 	validateSearch: (search: Record<string, unknown>) => Record<string, unknown>;
-	defaults: Record<string, unknown>;
+	/** The default values of the parameters. The search provides the required parameters, which validation needs. */
+	getDefaults: (search: Record<string, unknown>) => Record<string, unknown>;
 	searchKeys: string[];
 	storedSearchParams: readonly string[];
 	providesSnapshot: boolean;
@@ -28,13 +29,13 @@ export type ViewRoute = {
 	render: (element: HTMLElement) => Promise<void>;
 };
 
-/** @return The route of a view. Reads the defaults and keys of the search schema once, when the route tree loads. */
+/** @return The route of a view. Reads the keys of the search schema once, when the route tree loads. */
 export function defineView<TSearchSchema>(options: ViewOptions<TSearchSchema>): ViewRoute {
 	const searchSchema = options.searchSchema as unknown as SearchSchema;
 	return {
 		path: options.path,
 		validateSearch: withDefaultFallback(searchSchema),
-		defaults: getDefaults(searchSchema),
+		getDefaults: search => getDefaults(searchSchema, search),
 		searchKeys: getSchemaKeys(searchSchema),
 		storedSearchParams: options.storedSearchParams ?? [],
 		providesSnapshot: hasDefaultedKey(searchSchema, 'at'),

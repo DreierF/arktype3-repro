@@ -1,13 +1,13 @@
 import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
-import { SortOrder } from '../enums/SortOrder.ts';
 import { loader118 } from '../loaders/loader118.ts';
 import { enumType } from '../schema/Enum.ts';
+import { SORT_ORDER_NAMES } from '../schema/EnumNames.ts';
 
 const searchSchema = type({
 	chart: 'string?',
 	variant: "string = ''",
-	'selected-order': enumType(SortOrder, SortOrder.DESCENDING),
+	'selected-order': enumType(SORT_ORDER_NAMES, 'DESCENDING'),
 	'target-index': 'number = 0',
 	'reviewer-mode': "'table' | 'chart' | 'map' = 'table'",
 	focus: "string = ''"

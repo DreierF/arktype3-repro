@@ -1,12 +1,12 @@
 import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
-import { SortOrder } from '../enums/SortOrder.ts';
 import { loader133 } from '../loaders/loader133.ts';
 import { enumType } from '../schema/Enum.ts';
+import { SORT_ORDER_NAMES } from '../schema/EnumNames.ts';
 
 const searchSchema = type({
 	element: 'string?',
-	'check-order': enumType(SortOrder, SortOrder.DESCENDING),
+	'check-order': enumType(SORT_ORDER_NAMES, 'DESCENDING'),
 	owner: 'string?',
 	session: 'string?',
 	source: 'string?',

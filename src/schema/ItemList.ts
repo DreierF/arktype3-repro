@@ -1,4 +1,4 @@
-import { SortOrder } from '../enums/SortOrder.ts';
+import { SORT_ORDER_NAMES } from './EnumNames.ts';
 import { SNAPSHOT_SCHEMA } from './Snapshot.ts';
 import { enumType } from './Enum.ts';
 import { ITEM_FILTER_SEARCH_SCHEMA } from './ItemFilter.ts';
@@ -9,7 +9,7 @@ export const ITEM_LIST_SEARCH_SCHEMA = ITEM_FILTER_SEARCH_SCHEMA.and(SNAPSHOT_SC
 	.and(BASELINE_SEARCH_SCHEMA)
 	.and({
 		'sort-by': "string = 'location'",
-		'sort-order': enumType(SortOrder, SortOrder.ASCENDING),
+		'sort-order': enumType(SORT_ORDER_NAMES, 'ASCENDING'),
 		page: 'number = 0',
 		'page-size': 'number = 50',
 		'selected-item': 'string?',

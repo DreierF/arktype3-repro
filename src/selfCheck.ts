@@ -12,7 +12,7 @@ export function runSelfCheck(routes: readonly ViewRoute[]): void {
 	let warnings = 0;
 	console.warn = () => warnings++;
 	for (const route of routes) {
-		lines.push(`${route.path} defaults ${canonical(route.defaults)}`);
+		lines.push(`${route.path} defaults ${canonical(route.getDefaults(SAMPLES[route.path]?.minimal ?? {}))}`);
 		lines.push(`${route.path} keys ${[...route.searchKeys].sort().join(',')} snapshot=${route.providesSnapshot}`);
 		for (const [name, search] of Object.entries(SAMPLES[route.path] ?? {})) {
 			let result: string;

@@ -1,5 +1,5 @@
 // Generates one route module per entry of scripts/route-spec.mjs into src/routes. Each module declares the search
-// schema of its view with arktype 2: it composes the shared fragments with `.and()` and adds its own parameters.
+// schema of its view with arktype, which @ark/aot precompiles: it composes the shared fragments with `.and()` and adds its own parameters.
 //
 // Usage: node scripts/generate-routes.mjs
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -7,6 +7,13 @@ import { join } from 'node:path';
 import { FRAGMENTS, OWN_ENUMS, OWN_LITERALS, ownParameters, ROUTES } from './route-spec.mjs';
 
 const routesDir = join(import.meta.dirname, '..', 'src', 'routes');
+
+/** The literal name list in src/schema/EnumNames.ts of each enum. */
+const ENUM_NAMES = {
+	EventAttribute: 'EVENT_ATTRIBUTE_NAMES',
+	LogLevel: 'LOG_LEVEL_NAMES',
+	SortOrder: 'SORT_ORDER_NAMES'
+};
 
 /** @return The definition of an own parameter as an entry of an arktype object definition. */
 function ownEntry([key, kind, variant], imports) {
@@ -35,9 +42,9 @@ function ownEntry([key, kind, variant], imports) {
 		}
 		case 'e': {
 			const [enumName, defaultEntry] = OWN_ENUMS[variant % OWN_ENUMS.length];
-			imports.enums.add(enumName);
+			imports.enumNames.add(ENUM_NAMES[enumName]);
 			imports.enumType = true;
-			return `${quoted}: enumType(${enumName}, ${enumName}.${defaultEntry})`;
+			return `${quoted}: enumType(${ENUM_NAMES[enumName]}, '${defaultEntry}')`;
 		}
 		case 'c':
 			imports.snapshotRef = true;
@@ -86,7 +93,7 @@ function storedSearchParams(route, own, imports) {
 
 function routeModule(route) {
 	const own = ownParameters(route);
-	const imports = { enums: new Set() };
+	const imports = { enumNames: new Set() };
 	const expression = schemaExpression(route, own, imports);
 	const stored = storedSearchParams(route, own, imports);
 
@@ -96,13 +103,13 @@ function routeModule(route) {
 	if (imports.snapshotRef) addImport('Snapshot', 'SNAPSHOT_REF');
 	if (imports.eventFilterParams) addImport('EventFilter', 'EVENT_FILTER_SEARCH_PARAMS');
 	if (imports.enumType) addImport('Enum', 'enumType');
+	for (const names of imports.enumNames) addImport('EnumNames', names);
 	if (imports.rowRange) addImport('RowRange', 'ROW_RANGE');
 	if (imports.getSchemaKeys) addImport('utils', 'getSchemaKeys');
 
 	const lines = [];
 	if (imports.type) lines.push(`import { type } from 'arktype';`);
 	lines.push(`import { defineView } from '../base/defineView.ts';`);
-	for (const enumName of [...imports.enums].sort()) lines.push(`import { ${enumName} } from '../enums/${enumName}.ts';`);
 	lines.push(`import { loader${route.id} } from '../loaders/loader${route.id}.ts';`);
 	for (const [module, names] of [...schemaImports.entries()].sort(([a], [b]) => a.localeCompare(b))) {
 		lines.push(`import { ${[...new Set(names)].sort().join(', ')} } from '../schema/${module}.ts';`);

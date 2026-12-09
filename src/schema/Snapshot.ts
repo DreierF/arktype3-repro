@@ -21,7 +21,7 @@ export const SNAPSHOT_REF = SNAPSHOT_SEARCH_VALUE.pipe(fromSearchValue);
 
 /** The snapshot parameter of a view. A URL without `at` means the latest snapshot of the default channel. */
 export const SNAPSHOT_SCHEMA = type({
-	at: SNAPSHOT_REF.default(SnapshotRef.createLatest)
+	at: SNAPSHOT_REF.default(() => SnapshotRef.createLatest())
 });
 
 /** @return The snapshot described by the value. `null` and an unreadable value mean the latest snapshot of the default channel. */

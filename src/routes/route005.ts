@@ -1,12 +1,12 @@
 import { defineView } from '../base/defineView.ts';
-import { SortOrder } from '../enums/SortOrder.ts';
 import { loader005 } from '../loaders/loader005.ts';
 import { enumType } from '../schema/Enum.ts';
+import { SORT_ORDER_NAMES } from '../schema/EnumNames.ts';
 import { EVENT_FILTER_SCHEMA, EVENT_FILTER_SEARCH_PARAMS } from '../schema/EventFilter.ts';
 
 const searchSchema = EVENT_FILTER_SCHEMA.and({
 	grouping: 'string?',
-	'container-order': enumType(SortOrder, SortOrder.DESCENDING)
+	'container-order': enumType(SORT_ORDER_NAMES, 'DESCENDING')
 });
 
 /** The review view of the events section. */
