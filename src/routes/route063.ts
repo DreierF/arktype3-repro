@@ -1,9 +1,10 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader063 } from '../loaders/loader063.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	'show-anchor': 'boolean = false'
+const searchSchema = searchObject({
+	'show-anchor': v.optional(v.boolean(), false)
 });
 
 /** The template-create view of the workspace section. */

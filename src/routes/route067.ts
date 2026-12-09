@@ -1,9 +1,10 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader067 } from '../loaders/loader067.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	column: 'string?'
+const searchSchema = searchObject({
+	column: v.optional(v.string())
 });
 
 /** The presets view of the workspace section. */

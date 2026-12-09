@@ -1,9 +1,10 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader127 } from '../loaders/loader127.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	stage: 'string?'
+const searchSchema = searchObject({
+	stage: v.optional(v.string())
 });
 
 /** The show view of the user section. */

@@ -3,9 +3,12 @@ import { SortOrder } from '../enums/SortOrder.ts';
 import { loader005 } from '../loaders/loader005.ts';
 import { enumType } from '../schema/Enum.ts';
 import { EVENT_FILTER_SCHEMA, EVENT_FILTER_SEARCH_PARAMS } from '../schema/EventFilter.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = EVENT_FILTER_SCHEMA.and({
-	grouping: 'string?',
+const searchSchema = searchObject({
+	...EVENT_FILTER_SCHEMA.entries,
+	grouping: v.optional(v.string()),
 	'container-order': enumType(SortOrder, SortOrder.DESCENDING)
 });
 

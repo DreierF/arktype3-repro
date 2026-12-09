@@ -1,9 +1,10 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader010 } from '../loaders/loader010.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	owner: 'string?'
+const searchSchema = searchObject({
+	owner: v.optional(v.string())
 });
 
 /** The group-edit view of the admin section. */

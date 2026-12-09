@@ -1,10 +1,11 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader007 } from '../loaders/loader007.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	feature: 'string?',
-	'show-column': 'boolean = false'
+const searchSchema = searchObject({
+	feature: v.optional(v.string()),
+	'show-column': v.optional(v.boolean(), false)
 });
 
 /** The options view of the admin section. */

@@ -3,9 +3,13 @@ import { loader122 } from '../loaders/loader122.ts';
 import { HEATMAP_VIEW_SCHEMA } from '../schema/HeatmapView.ts';
 import { SNAPSHOT_SCHEMA } from '../schema/Snapshot.ts';
 import { SOURCE_SELECTION_SCHEMA } from '../schema/SourceSelection.ts';
-import { getSchemaKeys } from '../schema/utils.ts';
+import { getSchemaKeys, searchObject } from '../schema/utils.ts';
 
-const searchSchema = HEATMAP_VIEW_SCHEMA.and(SOURCE_SELECTION_SCHEMA).and(SNAPSHOT_SCHEMA);
+const searchSchema = searchObject({
+	...HEATMAP_VIEW_SCHEMA.entries,
+	...SOURCE_SELECTION_SCHEMA.entries,
+	...SNAPSHOT_SCHEMA.entries
+});
 
 /** The scopes view of the heatmap section. */
 export const Route = defineView({

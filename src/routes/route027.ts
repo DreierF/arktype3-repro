@@ -1,9 +1,10 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader027 } from '../loaders/loader027.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	'show-grouping': 'boolean = true'
+const searchSchema = searchObject({
+	'show-grouping': v.optional(v.boolean(), true)
 });
 
 /** The stack view of the reports section. */

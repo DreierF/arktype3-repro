@@ -1,11 +1,12 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader021 } from '../loaders/loader021.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	goal: 'string?',
-	variant: 'string?',
-	'show-feature': 'boolean = false'
+const searchSchema = searchObject({
+	goal: v.optional(v.string()),
+	variant: v.optional(v.string()),
+	'show-feature': v.optional(v.boolean(), false)
 });
 
 /** The overview view of the reports section. */

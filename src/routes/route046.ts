@@ -2,9 +2,12 @@ import { defineView } from '../base/defineView.ts';
 import { loader046 } from '../loaders/loader046.ts';
 import { COMMON_DIFF_SEARCH_SCHEMA } from '../schema/Diff.ts';
 import { SEGMENT_SCHEMA } from '../schema/Segment.ts';
-import { getSchemaKeys } from '../schema/utils.ts';
+import { getSchemaKeys, searchObject } from '../schema/utils.ts';
 
-const searchSchema = COMMON_DIFF_SEARCH_SCHEMA.and(SEGMENT_SCHEMA);
+const searchSchema = searchObject({
+	...COMMON_DIFF_SEARCH_SCHEMA.entries,
+	...SEGMENT_SCHEMA.entries
+});
 
 /** The runs view of the diff section. */
 export const Route = defineView({

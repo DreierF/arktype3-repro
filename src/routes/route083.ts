@@ -1,10 +1,11 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader083 } from '../loaders/loader083.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	entry: 'string?',
-	'focus-mode': "'table' | 'chart' | 'map' = 'table'"
+const searchSchema = searchObject({
+	entry: v.optional(v.string()),
+	'focus-mode': v.optional(v.picklist(['table', 'chart', 'map']), 'table')
 });
 
 /** The agent-create view of the workspace section. */

@@ -1,9 +1,10 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader024 } from '../loaders/loader024.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	'show-legend': 'boolean = false'
+const searchSchema = searchObject({
+	'show-legend': v.optional(v.boolean(), false)
 });
 
 /** The licenses view of the reports section. */

@@ -1,12 +1,13 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader082 } from '../loaders/loader082.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	node: 'string?',
-	'show-grouping': 'boolean = false',
-	'reviewer-index': 'number?',
-	'connector-index': 'number = 0'
+const searchSchema = searchObject({
+	node: v.optional(v.string()),
+	'show-grouping': v.optional(v.boolean(), false),
+	'reviewer-index': v.optional(v.number()),
+	'connector-index': v.optional(v.number(), 0)
 });
 
 /** The agent-config view of the workspace section. */

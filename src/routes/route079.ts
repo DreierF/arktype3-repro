@@ -1,11 +1,12 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader079 } from '../loaders/loader079.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	origin: 'string?',
-	'show-variant': 'boolean = false',
-	'profile-mode': "'table' | 'chart' | 'map' = 'table'"
+const searchSchema = searchObject({
+	origin: v.optional(v.string()),
+	'show-variant': v.optional(v.boolean(), false),
+	'profile-mode': v.optional(v.picklist(['table', 'chart', 'map']), 'table')
 });
 
 /** The ratings view of the workspace section. */

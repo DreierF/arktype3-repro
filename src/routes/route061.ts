@@ -1,14 +1,15 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader061 } from '../loaders/loader061.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	profile: 'string?',
-	widget: 'string?',
-	section: 'string?',
-	owner: 'string?',
-	'show-owner': 'boolean = false',
-	snapshot: 'string?'
+const searchSchema = searchObject({
+	profile: v.optional(v.string()),
+	widget: v.optional(v.string()),
+	section: v.optional(v.string()),
+	owner: v.optional(v.string()),
+	'show-owner': v.optional(v.boolean(), false),
+	snapshot: v.optional(v.string())
 });
 
 /** The templates view of the workspace section. */

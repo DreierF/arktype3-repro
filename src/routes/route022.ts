@@ -1,12 +1,13 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader022 } from '../loaders/loader022.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	'check-index': 'number?',
-	'show-channel': 'boolean = false',
-	widget: 'string?',
-	channels: type('string[]').default(() => [])
+const searchSchema = searchObject({
+	'check-index': v.optional(v.number()),
+	'show-channel': v.optional(v.boolean(), false),
+	widget: v.optional(v.string()),
+	channels: v.optional(v.array(v.string()), () => [])
 });
 
 /** The duplicates view of the reports section. */

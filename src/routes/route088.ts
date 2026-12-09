@@ -1,9 +1,10 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader088 } from '../loaders/loader088.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	'show-selected': 'boolean = true'
+const searchSchema = searchObject({
+	'show-selected': v.optional(v.boolean(), true)
 });
 
 /** The overview view of the workspace section. */

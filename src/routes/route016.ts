@@ -1,9 +1,10 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader016 } from '../loaders/loader016.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	'detail-index': 'number?'
+const searchSchema = searchObject({
+	'detail-index': v.optional(v.number())
 });
 
 /** The accounts view of the admin section. */

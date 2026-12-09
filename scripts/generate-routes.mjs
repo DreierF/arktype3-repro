@@ -1,5 +1,5 @@
 // Generates one route module per entry of scripts/route-spec.mjs into src/routes. Each module declares the search
-// schema of its view with arktype 2: it composes the shared fragments with `.and()` and adds its own parameters.
+// schema of its view with valibot: it spreads the entries of the shared fragments and adds its own parameters.
 //
 // Usage: node scripts/generate-routes.mjs
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -8,30 +8,29 @@ import { FRAGMENTS, OWN_ENUMS, OWN_LITERALS, ownParameters, ROUTES } from './rou
 
 const routesDir = join(import.meta.dirname, '..', 'src', 'routes');
 
-/** @return The definition of an own parameter as an entry of an arktype object definition. */
+/** @return The definition of an own parameter as an entry of a valibot object. */
 function ownEntry([key, kind, variant], imports) {
 	const quoted = /^[A-Za-z_$][\w$]*$/.test(key) ? key : `'${key}'`;
 	switch (kind) {
 		case 's':
-			return `${quoted}: 'string?'`;
+			return `${quoted}: v.optional(v.string())`;
 		case 'S':
-			return `${quoted}: "string = ''"`;
+			return `${quoted}: v.optional(v.string(), '')`;
 		case 'b':
-			return `${quoted}: 'boolean = false'`;
+			return `${quoted}: v.optional(v.boolean(), false)`;
 		case 'B':
-			return `${quoted}: 'boolean = true'`;
+			return `${quoted}: v.optional(v.boolean(), true)`;
 		case 'o':
-			return `${quoted}: 'boolean?'`;
+			return `${quoted}: v.optional(v.boolean())`;
 		case 'n':
-			return `${quoted}: 'number?'`;
+			return `${quoted}: v.optional(v.number())`;
 		case 'N':
-			return `${quoted}: 'number = 0'`;
+			return `${quoted}: v.optional(v.number(), 0)`;
 		case 'a':
-			imports.type = true;
-			return `${quoted}: type('string[]').default(() => [])`;
+			return `${quoted}: v.optional(v.array(v.string()), () => [])`;
 		case 'l': {
 			const values = OWN_LITERALS[variant % OWN_LITERALS.length];
-			return `${quoted}: "${values.map(value => `'${value}'`).join(' | ')} = '${values[0]}'"`;
+			return `${quoted}: v.optional(v.picklist([${values.map(value => `'${value}'`).join(', ')}]), '${values[0]}')`;
 		}
 		case 'e': {
 			const [enumName, defaultEntry] = OWN_ENUMS[variant % OWN_ENUMS.length];
@@ -44,31 +43,28 @@ function ownEntry([key, kind, variant], imports) {
 			return `${quoted}: SNAPSHOT_REF`;
 		case 'C':
 			imports.snapshotRef = true;
-			return `${quoted}: SNAPSHOT_REF.optional()`;
+			return `${quoted}: v.optional(SNAPSHOT_REF)`;
 		case 'i':
-			imports.type = true;
-			return `${key}: type('string').or('number').pipe(String)`;
+			return `${key}: v.pipe(v.union([v.string(), v.number()]), v.transform(String))`;
 		case 'r':
 			imports.rowRange = true;
-			return `'${key}?': ROW_RANGE`;
+			return `${key}: v.optional(ROW_RANGE)`;
 	}
 	throw new Error(`unknown kind ${kind}`);
 }
 
 /** @return The expression of the route's search schema. */
 function schemaExpression(route, own, imports) {
-	const entries = own.map(parameter => ownEntry(parameter, imports));
-	const object = entries.length ? `{\n${entries.map(entry => `\t${entry}`).join(',\n')}\n}` : '';
 	const fragments = route.fragments.map(fragment => FRAGMENTS[fragment].name);
-	if (fragments.length === 0) {
-		imports.type = true;
-		return `type(${object || '{}'})`;
+	if (fragments.length === 1 && own.length === 0) {
+		return fragments[0];
 	}
-	const chain = [fragments[0], ...fragments.slice(1).map(name => `.and(${name})`)];
-	if (object) {
-		chain.push(`.and(${object})`);
+	imports.searchObject = true;
+	const entries = [...fragments.map(name => `...${name}.entries`), ...own.map(parameter => ownEntry(parameter, imports))];
+	if (own.length > 0) {
+		imports.v = true;
 	}
-	return chain.join('');
+	return `searchObject({\n${entries.map(entry => `\t${entry}`).join(',\n')}\n})`;
 }
 
 function storedSearchParams(route, own, imports) {
@@ -98,15 +94,16 @@ function routeModule(route) {
 	if (imports.enumType) addImport('Enum', 'enumType');
 	if (imports.rowRange) addImport('RowRange', 'ROW_RANGE');
 	if (imports.getSchemaKeys) addImport('utils', 'getSchemaKeys');
+	if (imports.searchObject) addImport('utils', 'searchObject');
 
 	const lines = [];
-	if (imports.type) lines.push(`import { type } from 'arktype';`);
 	lines.push(`import { defineView } from '../base/defineView.ts';`);
 	for (const enumName of [...imports.enums].sort()) lines.push(`import { ${enumName} } from '../enums/${enumName}.ts';`);
 	lines.push(`import { loader${route.id} } from '../loaders/loader${route.id}.ts';`);
 	for (const [module, names] of [...schemaImports.entries()].sort(([a], [b]) => a.localeCompare(b))) {
 		lines.push(`import { ${[...new Set(names)].sort().join(', ')} } from '../schema/${module}.ts';`);
 	}
+	if (imports.v) lines.push(`import * as v from 'valibot';`);
 	return `${lines.join('\n')}
 
 const searchSchema = ${expression};

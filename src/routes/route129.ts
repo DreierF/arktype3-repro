@@ -1,9 +1,10 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader129 } from '../loaders/loader129.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	'variant-mode': "'files' | 'folders' | 'items' | 'events' = 'files'"
+const searchSchema = searchObject({
+	'variant-mode': v.optional(v.picklist(['files', 'folders', 'items', 'events']), 'files')
 });
 
 /** The tokens view of the user section. */

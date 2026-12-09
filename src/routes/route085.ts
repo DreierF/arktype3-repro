@@ -1,9 +1,10 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader085 } from '../loaders/loader085.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	'overlay-index': 'number = 0'
+const searchSchema = searchObject({
+	'overlay-index': v.optional(v.number(), 0)
 });
 
 /** The agent-roles view of the workspace section. */

@@ -1,13 +1,15 @@
 import { defineView } from '../base/defineView.ts';
 import { loader020 } from '../loaders/loader020.ts';
 import { SNAPSHOT_SCHEMA } from '../schema/Snapshot.ts';
-import { getSchemaKeys } from '../schema/utils.ts';
+import { getSchemaKeys, searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = SNAPSHOT_SCHEMA.and({
-	anchor: 'string?',
-	region: 'string?',
-	connector: 'string?',
-	'show-feature': 'boolean = false'
+const searchSchema = searchObject({
+	...SNAPSHOT_SCHEMA.entries,
+	anchor: v.optional(v.string()),
+	region: v.optional(v.string()),
+	connector: v.optional(v.string()),
+	'show-feature': v.optional(v.boolean(), false)
 });
 
 /** The import view of the layouts section. */

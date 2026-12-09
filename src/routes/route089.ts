@@ -1,14 +1,15 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader089 } from '../loaders/loader089.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	'chart-index': 'number?',
-	widget: 'string?',
-	account: 'string?',
-	'feature-index': 'number?',
-	'show-version': 'boolean = true',
-	profile: 'string?'
+const searchSchema = searchObject({
+	'chart-index': v.optional(v.number()),
+	widget: v.optional(v.string()),
+	account: v.optional(v.string()),
+	'feature-index': v.optional(v.number()),
+	'show-version': v.optional(v.boolean(), true),
+	profile: v.optional(v.string())
 });
 
 /** The roles view of the workspace section. */

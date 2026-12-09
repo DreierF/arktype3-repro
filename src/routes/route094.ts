@@ -1,11 +1,13 @@
 import { defineView } from '../base/defineView.ts';
 import { loader094 } from '../loaders/loader094.ts';
 import { TASK_FILTERS_SCHEMA } from '../schema/TaskFilters.ts';
-import { getSchemaKeys } from '../schema/utils.ts';
+import { getSchemaKeys, searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = TASK_FILTERS_SCHEMA.and({
-	'origin-index': 'number?',
-	'show-outline': 'boolean = false'
+const searchSchema = searchObject({
+	...TASK_FILTERS_SCHEMA.entries,
+	'origin-index': v.optional(v.number()),
+	'show-outline': v.optional(v.boolean(), false)
 });
 
 /** The task-edit view of the planning section. */

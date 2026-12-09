@@ -1,10 +1,11 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader097 } from '../loaders/loader097.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	rule: 'string?',
-	'entry-index': 'number?'
+const searchSchema = searchObject({
+	rule: v.optional(v.string()),
+	'entry-index': v.optional(v.number())
 });
 
 /** The report-roles view of the planning section. */

@@ -1,9 +1,10 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader117 } from '../loaders/loader117.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	'account-index': 'number = 0'
+const searchSchema = searchObject({
+	'account-index': v.optional(v.number(), 0)
 });
 
 /** The worker-log view of the system section. */

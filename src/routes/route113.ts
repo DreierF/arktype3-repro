@@ -1,9 +1,10 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader113 } from '../loaders/loader113.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	item: 'string?'
+const searchSchema = searchObject({
+	item: v.optional(v.string())
 });
 
 /** The license view of the system section. */

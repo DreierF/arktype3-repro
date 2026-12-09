@@ -6,21 +6,28 @@ import { MEASURE_SELECTION_SCHEMA } from '../schema/MeasureSelection.ts';
 import { ROW_RANGE } from '../schema/RowRange.ts';
 import { SNAPSHOT_SCHEMA } from '../schema/Snapshot.ts';
 import { SOURCE_SELECTION_SCHEMA } from '../schema/SourceSelection.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = DISPLAY_SETTINGS_SCHEMA.and(SOURCE_SELECTION_SCHEMA).and(SNAPSHOT_SCHEMA).and(ITEM_FILTER_SEARCH_SCHEMA).and(MEASURE_SELECTION_SCHEMA).and({
-	'show-context': 'boolean = false',
-	'show-version': 'boolean = false',
-	'show-scope': 'boolean = false',
-	'selection?': ROW_RANGE,
-	legend: 'string?',
-	panel: 'string?',
-	item: 'string?',
-	reviewer: 'string?',
-	'show-detail': 'boolean = false',
-	layout: 'string?',
-	template: 'string?',
-	origin: 'string?',
-	source: 'string?'
+const searchSchema = searchObject({
+	...DISPLAY_SETTINGS_SCHEMA.entries,
+	...SOURCE_SELECTION_SCHEMA.entries,
+	...SNAPSHOT_SCHEMA.entries,
+	...ITEM_FILTER_SEARCH_SCHEMA.entries,
+	...MEASURE_SELECTION_SCHEMA.entries,
+	'show-context': v.optional(v.boolean(), false),
+	'show-version': v.optional(v.boolean(), false),
+	'show-scope': v.optional(v.boolean(), false),
+	selection: v.optional(ROW_RANGE),
+	legend: v.optional(v.string()),
+	panel: v.optional(v.string()),
+	item: v.optional(v.string()),
+	reviewer: v.optional(v.string()),
+	'show-detail': v.optional(v.boolean(), false),
+	layout: v.optional(v.string()),
+	template: v.optional(v.string()),
+	origin: v.optional(v.string()),
+	source: v.optional(v.string())
 });
 
 /** The document view of the measures section. */

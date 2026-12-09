@@ -1,9 +1,12 @@
 import { defineView } from '../base/defineView.ts';
 import { loader095 } from '../loaders/loader095.ts';
 import { SNAPSHOT_SCHEMA } from '../schema/Snapshot.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = SNAPSHOT_SCHEMA.and({
-	topic: 'string?'
+const searchSchema = searchObject({
+	...SNAPSHOT_SCHEMA.entries,
+	topic: v.optional(v.string())
 });
 
 /** The audit view of the planning section. */

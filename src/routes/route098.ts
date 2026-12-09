@@ -1,10 +1,11 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader098 } from '../loaders/loader098.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	'show-scope': 'boolean = false',
-	'show-release': 'boolean = true'
+const searchSchema = searchObject({
+	'show-scope': v.optional(v.boolean(), false),
+	'show-release': v.optional(v.boolean(), true)
 });
 
 /** The report-view view of the planning section. */

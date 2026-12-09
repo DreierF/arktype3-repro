@@ -1,9 +1,10 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader066 } from '../loaders/loader066.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	'target-mode': "'overview' | 'details' | 'history' = 'overview'"
+const searchSchema = searchObject({
+	'target-mode': v.optional(v.picklist(['overview', 'details', 'history']), 'overview')
 });
 
 /** The template-roles view of the workspace section. */

@@ -2,10 +2,13 @@ import { defineView } from '../base/defineView.ts';
 import { loader120 } from '../loaders/loader120.ts';
 import { SNAPSHOT_SCHEMA } from '../schema/Snapshot.ts';
 import { SOURCE_SELECTION_SCHEMA } from '../schema/SourceSelection.ts';
-import { getSchemaKeys } from '../schema/utils.ts';
+import { getSchemaKeys, searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = SOURCE_SELECTION_SCHEMA.and(SNAPSHOT_SCHEMA).and({
-	version: 'string?'
+const searchSchema = searchObject({
+	...SOURCE_SELECTION_SCHEMA.entries,
+	...SNAPSHOT_SCHEMA.entries,
+	version: v.optional(v.string())
 });
 
 /** The all view of the heatmap section. */

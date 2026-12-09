@@ -1,9 +1,10 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader102 } from '../loaders/loader102.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	'overlay-mode': "'list' | 'tree' = 'list'"
+const searchSchema = searchObject({
+	'overlay-mode': v.optional(v.picklist(['list', 'tree']), 'list')
 });
 
 /** The reviews view of the planning section. */

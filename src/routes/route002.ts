@@ -1,11 +1,13 @@
 import { defineView } from '../base/defineView.ts';
 import { loader002 } from '../loaders/loader002.ts';
 import { MEASURE_SELECTION_SCHEMA } from '../schema/MeasureSelection.ts';
-import { getSchemaKeys } from '../schema/utils.ts';
+import { getSchemaKeys, searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = MEASURE_SELECTION_SCHEMA.and({
-	owner: 'string?',
-	'show-grouping': 'boolean = false'
+const searchSchema = searchObject({
+	...MEASURE_SELECTION_SCHEMA.entries,
+	owner: v.optional(v.string()),
+	'show-grouping': v.optional(v.boolean(), false)
 });
 
 /** The detail view of the events section. */

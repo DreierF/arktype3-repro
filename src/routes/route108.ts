@@ -1,11 +1,13 @@
 import { defineView } from '../base/defineView.ts';
 import { loader108 } from '../loaders/loader108.ts';
 import { SNAPSHOT_SCHEMA } from '../schema/Snapshot.ts';
-import { getSchemaKeys } from '../schema/utils.ts';
+import { getSchemaKeys, searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = SNAPSHOT_SCHEMA.and({
-	report: 'string?',
-	channel: 'string?'
+const searchSchema = searchObject({
+	...SNAPSHOT_SCHEMA.entries,
+	report: v.optional(v.string()),
+	channel: v.optional(v.string())
 });
 
 /** The detail view of the documents section. */

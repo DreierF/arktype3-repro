@@ -1,9 +1,10 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader009 } from '../loaders/loader009.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	topic: 'string?'
+const searchSchema = searchObject({
+	topic: v.optional(v.string())
 });
 
 /** The groups view of the admin section. */

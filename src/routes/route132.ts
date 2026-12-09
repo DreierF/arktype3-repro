@@ -1,9 +1,10 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader132 } from '../loaders/loader132.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	topic: 'string?'
+const searchSchema = searchObject({
+	topic: v.optional(v.string())
 });
 
 /** The notifications view of the user section. */

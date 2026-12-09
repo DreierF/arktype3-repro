@@ -1,12 +1,13 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader078 } from '../loaders/loader078.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	'check-index': 'number?',
-	'show-mode': 'boolean = false',
-	'entry-index': 'number = 0',
-	variant: 'string?'
+const searchSchema = searchObject({
+	'check-index': v.optional(v.number()),
+	'show-mode': v.optional(v.boolean(), false),
+	'entry-index': v.optional(v.number(), 0),
+	variant: v.optional(v.string())
 });
 
 /** The rating-roles view of the workspace section. */

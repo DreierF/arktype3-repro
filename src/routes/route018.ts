@@ -1,10 +1,12 @@
 import { defineView } from '../base/defineView.ts';
 import { loader018 } from '../loaders/loader018.ts';
 import { SNAPSHOT_SCHEMA } from '../schema/Snapshot.ts';
-import { getSchemaKeys } from '../schema/utils.ts';
+import { getSchemaKeys, searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = SNAPSHOT_SCHEMA.and({
-	template: 'string?'
+const searchSchema = searchObject({
+	...SNAPSHOT_SCHEMA.entries,
+	template: v.optional(v.string())
 });
 
 /** The edit view of the layouts section. */

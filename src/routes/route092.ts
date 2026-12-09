@@ -1,11 +1,12 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader092 } from '../loaders/loader092.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	container: 'string?',
-	preview: 'string?',
-	'goal-mode': "'list' | 'tree' = 'list'"
+const searchSchema = searchObject({
+	container: v.optional(v.string()),
+	preview: v.optional(v.string()),
+	'goal-mode': v.optional(v.picklist(['list', 'tree']), 'list')
 });
 
 /** The webhooks view of the workspace section. */

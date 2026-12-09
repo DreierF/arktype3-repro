@@ -1,16 +1,17 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader008 } from '../loaders/loader008.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	'connector-index': 'number = 0',
-	entry: 'string?',
-	'reviewer-index': 'number?',
-	'focus-mode': "'all' | 'changed' | 'unchanged' = 'all'",
-	'show-rule': 'boolean = false',
-	'stage-index': 'number = 0',
-	'show-origin': 'boolean = false',
-	'show-connector': 'boolean = false'
+const searchSchema = searchObject({
+	'connector-index': v.optional(v.number(), 0),
+	entry: v.optional(v.string()),
+	'reviewer-index': v.optional(v.number()),
+	'focus-mode': v.optional(v.picklist(['all', 'changed', 'unchanged']), 'all'),
+	'show-rule': v.optional(v.boolean(), false),
+	'stage-index': v.optional(v.number(), 0),
+	'show-origin': v.optional(v.boolean(), false),
+	'show-connector': v.optional(v.boolean(), false)
 });
 
 /** The users view of the admin section. */

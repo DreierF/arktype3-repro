@@ -4,8 +4,14 @@ import { RUN_RESULT_SCHEMA } from '../schema/RunResult.ts';
 import { SAVED_QUERY_VIEW_SCHEMA } from '../schema/SavedQuery.ts';
 import { SEGMENT_SCHEMA } from '../schema/Segment.ts';
 import { SNAPSHOT_SCHEMA } from '../schema/Snapshot.ts';
+import { searchObject } from '../schema/utils.ts';
 
-const searchSchema = SAVED_QUERY_VIEW_SCHEMA.and(SNAPSHOT_SCHEMA).and(SEGMENT_SCHEMA).and(RUN_RESULT_SCHEMA);
+const searchSchema = searchObject({
+	...SAVED_QUERY_VIEW_SCHEMA.entries,
+	...SNAPSHOT_SCHEMA.entries,
+	...SEGMENT_SCHEMA.entries,
+	...RUN_RESULT_SCHEMA.entries
+});
 
 /** The run-query view of the measures section. */
 export const Route = defineView({

@@ -1,9 +1,10 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader099 } from '../loaders/loader099.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	snapshots: type('string[]').default(() => [])
+const searchSchema = searchObject({
+	snapshots: v.optional(v.array(v.string()), () => [])
 });
 
 /** The reports view of the planning section. */

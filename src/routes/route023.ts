@@ -1,9 +1,10 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader023 } from '../loaders/loader023.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	regions: type('string[]').default(() => [])
+const searchSchema = searchObject({
+	regions: v.optional(v.array(v.string()), () => [])
 });
 
 /** The names view of the reports section. */

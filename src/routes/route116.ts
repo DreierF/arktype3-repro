@@ -1,10 +1,11 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader116 } from '../loaders/loader116.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	'show-origin': 'boolean = false',
-	origin: 'string?'
+const searchSchema = searchObject({
+	'show-origin': v.optional(v.boolean(), false),
+	origin: v.optional(v.string())
 });
 
 /** The service-log view of the system section. */

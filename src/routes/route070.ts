@@ -1,11 +1,12 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader070 } from '../loaders/loader070.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	token: 'string?',
-	groupings: type('string[]').default(() => []),
-	channel: 'string?'
+const searchSchema = searchObject({
+	token: v.optional(v.string()),
+	groupings: v.optional(v.array(v.string()), () => []),
+	channel: v.optional(v.string())
 });
 
 /** The create view of the workspace section. */

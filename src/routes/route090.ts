@@ -1,10 +1,11 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader090 } from '../loaders/loader090.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	'selected-mode': "'list' | 'tree' = 'list'",
-	'region-index': 'number?'
+const searchSchema = searchObject({
+	'selected-mode': v.optional(v.picklist(['list', 'tree']), 'list'),
+	'region-index': v.optional(v.number())
 });
 
 /** The trigger view of the workspace section. */

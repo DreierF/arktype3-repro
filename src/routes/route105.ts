@@ -1,9 +1,10 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader105 } from '../loaders/loader105.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	'label-index': 'number = 0'
+const searchSchema = searchObject({
+	'label-index': v.optional(v.number(), 0)
 });
 
 /** The report-print view of the planning section. */

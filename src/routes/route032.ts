@@ -1,14 +1,15 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader032 } from '../loaders/loader032.ts';
 import { SNAPSHOT_REF } from '../schema/Snapshot.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
+const searchSchema = searchObject({
 	'connector-ref': SNAPSHOT_REF,
-	context: 'string?',
-	grouping: 'string?',
-	scope: 'string?',
-	anchor: 'string?'
+	context: v.optional(v.string()),
+	grouping: v.optional(v.string()),
+	scope: v.optional(v.string()),
+	anchor: v.optional(v.string())
 });
 
 /** The models view of the compare section. */

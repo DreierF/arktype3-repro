@@ -1,16 +1,17 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { SortOrder } from '../enums/SortOrder.ts';
 import { loader118 } from '../loaders/loader118.ts';
 import { enumType } from '../schema/Enum.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	chart: 'string?',
-	variant: "string = ''",
+const searchSchema = searchObject({
+	chart: v.optional(v.string()),
+	variant: v.optional(v.string(), ''),
 	'selected-order': enumType(SortOrder, SortOrder.DESCENDING),
-	'target-index': 'number = 0',
-	'reviewer-mode': "'table' | 'chart' | 'map' = 'table'",
-	focus: "string = ''"
+	'target-index': v.optional(v.number(), 0),
+	'reviewer-mode': v.optional(v.picklist(['table', 'chart', 'map']), 'table'),
+	focus: v.optional(v.string(), '')
 });
 
 /** The health view of the system section. */

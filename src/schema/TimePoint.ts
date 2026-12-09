@@ -1,11 +1,15 @@
-import { type } from 'arktype';
+import * as v from 'valibot';
 import { parseTimePoint } from '../custom-types/TimePoint.ts';
 
 /** A baseline in the URL, as `timestamp:<ms>`, `revision:<id>` or `baseline:<name>`. */
-export const TIME_POINT = type('string').pipe((value, ctx) => {
-	const timePoint = parseTimePoint(value);
-	if (timePoint === null) {
-		return ctx.error('a time point of the form <type>:<value>');
-	}
-	return timePoint;
-});
+export const TIME_POINT = v.pipe(
+	v.string(),
+	v.rawTransform(({ dataset, addIssue, NEVER }) => {
+		const timePoint = parseTimePoint(dataset.value);
+		if (timePoint === null) {
+			addIssue({ message: 'Expected a time point of the form <type>:<value>' });
+			return NEVER;
+		}
+		return timePoint;
+	})
+);

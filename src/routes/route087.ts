@@ -1,14 +1,15 @@
-import { type } from 'arktype';
 import { defineView } from '../base/defineView.ts';
 import { loader087 } from '../loaders/loader087.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = type({
-	'show-entry': 'boolean = false',
-	entry: 'string?',
-	token: 'string?',
-	section: 'string?',
-	mode: 'string?',
-	'widget-index': 'number?'
+const searchSchema = searchObject({
+	'show-entry': v.optional(v.boolean(), false),
+	entry: v.optional(v.string()),
+	token: v.optional(v.string()),
+	section: v.optional(v.string()),
+	mode: v.optional(v.string()),
+	'widget-index': v.optional(v.number())
 });
 
 /** The agents view of the workspace section. */

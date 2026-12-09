@@ -4,10 +4,14 @@ import { loader125 } from '../loaders/loader125.ts';
 import { enumType } from '../schema/Enum.ts';
 import { SAVED_QUERY_VIEW_SCHEMA } from '../schema/SavedQuery.ts';
 import { SOURCE_SELECTION_SCHEMA } from '../schema/SourceSelection.ts';
+import { searchObject } from '../schema/utils.ts';
+import * as v from 'valibot';
 
-const searchSchema = SOURCE_SELECTION_SCHEMA.and(SAVED_QUERY_VIEW_SCHEMA).and({
+const searchSchema = searchObject({
+	...SOURCE_SELECTION_SCHEMA.entries,
+	...SAVED_QUERY_VIEW_SCHEMA.entries,
 	'overlay-order': enumType(SortOrder, SortOrder.DESCENDING),
-	feature: 'string?'
+	feature: v.optional(v.string())
 });
 
 /** The tickets view of the heatmap section. */
